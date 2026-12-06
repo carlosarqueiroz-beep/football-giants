@@ -1,8 +1,10 @@
-FOOTBALL GIANTS 2026 - VERSAO COM TOP 5 E MENU RESTAURADO
+FOOTBALL GIANTS 2026 — PREMIAÇÃO SEM IMAGENS
 
-Publique os DOIS arquivos juntos na raiz do repositório GitHub: index.html e dados-2026.json.
-Não remova o wrangler.jsonc que já existe no repositório Cloudflare.
-Depois faça commit/push; a Cloudflare deverá publicar a nova versão automaticamente.
+Esta versão exibe as informações da premiação em tabelas de texto, sem inserir as artes/imagens enviadas.
 
-Menus restaurados: Início, Classificação, Temporadas, Premiação e A Liga.
-Incluído também o acesso aos Resultados por Rodada.
+Arquivos: index.html e dados-2026.json.
+
+Publicação: envie os dois arquivos para a raiz do repositório GitHub, substituindo o index.html e mantendo o wrangler.jsonc existente. Faça o commit para disparar a publicação na Cloudflare.
+
+Premiação Top 5: os cinco nomes são carregados automaticamente da classificação geral.
+Mito do Ano: Real paulouensi — Francisco Nunes — 150,48 pontos — 19ª rodada — R$ 200,00.
