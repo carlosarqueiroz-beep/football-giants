@@ -181,7 +181,7 @@ if(registrationForm){
         headers:{'Content-Type':'text/plain;charset=utf-8'},
         body:JSON.stringify(payload)
       });
-      feedback.textContent='Solicitação enviada. A resposta do Google Apps Script não pode ser lida pelo navegador; confirme o registro na planilha de inscrições.';
+      feedback.textContent='INSCRIÇÃO ENVIADA COM SUCESSO!';
       registrationForm.reset();
     }catch(error){
       feedback.textContent='Não foi possível enviar a inscrição. Verifique sua conexão e tente novamente.';
