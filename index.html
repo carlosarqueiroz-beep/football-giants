@@ -46,6 +46,15 @@
 .brasileirao-table tr.zone-sula{background:rgba(232,185,79,.055)}
 .brasileirao-table tr.zone-relegation{background:rgba(220,80,80,.08)}
 .brasileirao-table th,.brasileirao-table td{white-space:nowrap;padding:11px 12px}
+
+/* Ajuste de navegação mobile */
+@media(max-width:850px){
+  .nav{position:relative}
+  .nav nav.open{display:flex!important;position:absolute;top:100%;left:0;right:0;z-index:1000;max-height:75vh;overflow-y:auto}
+  .nav nav.open a{display:block;width:100%;padding:10px 0;font-size:14px}
+  .menu{position:relative;z-index:1001}
+}
+#brasileirao{scroll-margin-top:105px}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
@@ -134,7 +143,16 @@ function renderRanking(mode='geral'){let rows=mode==='geral'?dados.classificacao
 function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00','R$ 500,00','R$ 400,00'];const top=(dados?.classificacaoGeral||[]).slice(0,5);document.getElementById('premiacaoTop5').innerHTML=top.map((r,i)=>`<tr><td>${i+1}º lugar</td><td class="team">${esc(r.time)}</td><td class="num">${premios[i]}</td></tr>`).join('');}
 function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
 fetch('./dados-2026.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dados=d;document.getElementById('status').textContent='Dados da temporada carregados';document.getElementById('participantes').textContent=d.participantes;let sel=document.getElementById('roundSelect');for(let i=1;i<=d.rodadas;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'ª rodada';sel.appendChild(o)}sel.value=d.rodadas;renderRanking();renderPremiacao();renderRound(d.rodadas);document.getElementById('champion').textContent=d.classificacaoGeral[0]?.time||'—';document.getElementById('champion1').textContent=d.classificacaoTurnos['1º Turno']?.[0]?.time||'—';document.getElementById('champion2').textContent=d.classificacaoTurnos['2º Turno']?.[0]?.time||'—';}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar os dados';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Confira se dados-2026.json está publicado junto com index.html.</td></tr>';});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));const mobileMenuButton=document.getElementById('menuBtn');
+const mobileNav=document.getElementById('nav');
+mobileMenuButton.addEventListener('click',()=>{
+  const opened=mobileNav.classList.toggle('open');
+  mobileMenuButton.setAttribute('aria-expanded',String(opened));
+});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  mobileMenuButton.setAttribute('aria-expanded','false');
+}));
 
 const openRegistration=document.getElementById('openRegistration');
 const registrationSection=document.getElementById('inscricao2027');
