@@ -20,6 +20,22 @@
 .season-selector{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
 .season-option{display:inline-flex;justify-content:center;align-items:center;min-width:110px;padding:11px 22px;border:1px solid #46515e;border-radius:7px;background:#202832;color:#c7cdd4;font-size:12px;font-weight:900;letter-spacing:.7px;transition:.2s}
 .season-option:hover,.season-option.active{background:var(--gold);border-color:var(--gold);color:#111}
+
+.registration-action button{font:inherit}
+.registration-form-section{margin:0 auto 42px;scroll-margin-top:95px}
+.registration-form-section[hidden]{display:none!important}
+.registration-form-panel{width:100%;max-width:900px;margin:0 auto;overflow:hidden}
+.registration-form-panel .panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.registration-form{padding:24px}
+.form-intro{color:#b8c0c9;line-height:1.7;margin:0 0 22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid label{display:flex;flex-direction:column;gap:8px;color:#dce1e7;font-size:12px;font-weight:800}
+.form-grid input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#0e1217;color:var(--text);font:inherit;outline:none}
+.form-grid input:focus{border-color:var(--gold)}
+.form-notice{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0}
+.form-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:6px;padding:7px 10px;cursor:pointer}
+.form-feedback{font-size:13px;color:var(--gold);line-height:1.5}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.registration-form{padding:18px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
@@ -32,7 +48,7 @@
       <p class="lead">Uma nova temporada está chegando. Prepare seu time e venha disputar mais uma edição da Football Giants!</p>
       <p class="regulation-note"><strong>Em caso de dúvidas, consulte o regulamento oficial da liga.</strong><br>O link do regulamento será disponibilizado em breve.</p>
       <div class="registration-action">
-        <a class="btn" href="#inscricao2027">QUERO ME INSCREVER</a>
+        <button class="btn" type="button" id="openRegistration">QUERO ME INSCREVER</button>
       </div>
     </div>
     <div class="registration-price">
@@ -42,21 +58,36 @@
     </div>
   </div>
 </section>
-<section class="wrap anchor" id="inscricao2027">
-  <div class="panel">
+
+<section class="wrap anchor registration-form-section" id="inscricao2027" hidden>
+  <div class="panel registration-form-panel">
     <div class="panel-title">
-      <h3>INSCRIÇÃO — FOOTBALL GIANTS 2027</h3>
-      <span>INSCRIÇÕES ABERTAS</span>
+      <h3>FORMULÁRIO DE INSCRIÇÃO — FOOTBALL GIANTS 2027</h3>
+      <button type="button" class="form-close" id="closeRegistration" aria-label="Fechar formulário">✕</button>
     </div>
-    <div style="padding:20px">
-      <p class="muted" style="line-height:1.7;margin:0">
-        Para concluir a inscrição, será necessário preencher o formulário de cadastro. 
-        A integração com a planilha de inscrições ainda precisa ser configurada para que os dados enviados sejam recebidos pela organização.
-      </p>
-      <p class="regulation-note">Em caso de dúvidas, consulte o regulamento oficial da liga. O link será adicionado posteriormente.</p>
-    </div>
+    <form id="registrationForm" class="registration-form">
+      <p class="form-intro">Preencha os dados abaixo para solicitar sua participação na temporada 2027. A taxa de inscrição é de <strong>R$ 100,00</strong>.</p>
+      <div class="form-grid">
+        <label>Nome do participante *
+          <input name="nome" type="text" autocomplete="name" required placeholder="Seu nome completo">
+        </label>
+        <label>Nome do time no Cartola *
+          <input name="time" type="text" required placeholder="Nome do seu time">
+        </label>
+        <label>Usuário do Cartola *
+          <input name="usuario" type="text" required placeholder="Seu usuário no Cartola">
+        </label>
+        <label>WhatsApp *
+          <input name="whatsapp" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
+        </label>
+      </div>
+      <p class="form-notice">Em caso de dúvidas, consulte o regulamento oficial da liga. O link será disponibilizado em breve.</p>
+      <button class="btn" type="submit">ENVIAR INSCRIÇÃO</button>
+      <p id="registrationFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
+
 <main class="wrap">
 <section class="anchor" id="classificacao"><div class="section-head"><div><div class="eyebrow">Temporada 2026</div><h2>Classificação geral</h2><div class="sub">Os cinco primeiros colocados ganham destaque especial.</div></div><div class="muted" id="status">Carregando dados...</div></div>
 <div class="cards"><div class="card"><div class="label">Participantes</div><div class="value" id="participantes">—</div></div><div class="card"><div class="label">Rodadas disputadas</div><div class="value">38</div></div><div class="card"><div class="label">Temporada</div><div class="value">2026</div></div></div>
@@ -76,4 +107,30 @@ function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00',
 function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
 fetch('./dados-2026.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dados=d;document.getElementById('status').textContent='Dados da temporada carregados';document.getElementById('participantes').textContent=d.participantes;let sel=document.getElementById('roundSelect');for(let i=1;i<=d.rodadas;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'ª rodada';sel.appendChild(o)}sel.value=d.rodadas;renderRanking();renderPremiacao();renderRound(d.rodadas);document.getElementById('champion').textContent=d.classificacaoGeral[0]?.time||'—';document.getElementById('champion1').textContent=d.classificacaoTurnos['1º Turno']?.[0]?.time||'—';document.getElementById('champion2').textContent=d.classificacaoTurnos['2º Turno']?.[0]?.time||'—';}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar os dados';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Confira se dados-2026.json está publicado junto com index.html.</td></tr>';});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+
+const openRegistration=document.getElementById('openRegistration');
+const registrationSection=document.getElementById('inscricao2027');
+const closeRegistration=document.getElementById('closeRegistration');
+if(openRegistration&&registrationSection){
+  openRegistration.addEventListener('click',()=>{
+    registrationSection.hidden=false;
+    registrationSection.scrollIntoView({behavior:'smooth',block:'center'});
+    const firstField=registrationSection.querySelector('input');
+    if(firstField) setTimeout(()=>firstField.focus(),350);
+  });
+}
+if(closeRegistration&&registrationSection){
+  closeRegistration.addEventListener('click',()=>{
+    registrationSection.hidden=true;
+    openRegistration?.focus();
+  });
+}
+const registrationForm=document.getElementById('registrationForm');
+if(registrationForm){
+  registrationForm.addEventListener('submit',(event)=>{
+    event.preventDefault();
+    const feedback=document.getElementById('registrationFeedback');
+    feedback.textContent='O formulário está pronto, mas o recebimento das inscrições ainda depende da conexão com a planilha Google. Envie o link de implantação do Apps Script para ativarmos o envio.';
+  });
+}
 </script></body></html>
