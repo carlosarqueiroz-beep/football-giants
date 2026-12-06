@@ -34,10 +34,29 @@
 .form-grid input:focus{border-color:var(--gold)}
 .form-notice{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0}
 .form-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:6px;padding:7px 10px;cursor:pointer}
-.form-feedback{font-size:13px;color:var(--gold);line-height:1.5}
+.form-feedback{font-size:14px;color:#69c58a;font-weight:800;line-height:1.5}
 @media(max-width:650px){.form-grid{grid-template-columns:1fr}.registration-form{padding:18px}}
+
+.brasileirao-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.brasileirao-tabs button{min-width:100px;font-weight:800}
+.brasileirao-note{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 14px}
+.brasileirao-table td:first-child{font-weight:900;color:var(--gold);width:48px}
+.brasileirao-table td.club{font-weight:700;color:var(--text)}
+.brasileirao-table tr.zone-lib{background:rgba(105,197,138,.08)}
+.brasileirao-table tr.zone-sula{background:rgba(232,185,79,.055)}
+.brasileirao-table tr.zone-relegation{background:rgba(220,80,80,.08)}
+.brasileirao-table th,.brasileirao-table td{white-space:nowrap;padding:11px 12px}
+
+/* Ajuste de navegação mobile */
+@media(max-width:850px){
+  .nav{position:relative}
+  .nav nav.open{display:flex!important;position:absolute;top:100%;left:0;right:0;z-index:1000;max-height:75vh;overflow-y:auto}
+  .nav nav.open a{display:block;width:100%;padding:10px 0;font-size:14px}
+  .menu{position:relative;z-index:1001}
+}
+#brasileirao{scroll-margin-top:105px}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#liga">A LIGA</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
 
 <section class="wrap anchor registration-2027" id="temporada2027">
@@ -93,6 +112,24 @@
 <div class="cards"><div class="card"><div class="label">Participantes</div><div class="value" id="participantes">—</div></div><div class="card"><div class="label">Rodadas disputadas</div><div class="value">38</div></div><div class="card"><div class="label">Temporada</div><div class="value">2026</div></div></div>
 <div class="panel"><div class="panel-title"><h3>TOP 5 — CLASSIFICAÇÃO GERAL</h3><span>DESTAQUES DA TEMPORADA</span></div><div class="top-five" id="topFive"></div></div>
 <div class="panel"><div class="panel-title"><div><h3>Ranking completo</h3><div class="muted">Pontuação acumulada por equipe</div></div><div class="controls"><button class="active" data-mode="geral">Geral</button><button data-mode="1º Turno">1º Turno</button><button data-mode="2º Turno">2º Turno</button></div></div><div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Time</th><th style="text-align:right">Pontos</th></tr></thead><tbody id="ranking"></tbody></table></div></div></section>
+
+<section class="anchor" id="brasileirao">
+  <div class="section-head">
+    <div><div class="eyebrow">Campeonato Brasileiro</div><h2>Brasileirão Série A</h2><div class="sub">Classificação histórica de 2026 e participantes confirmados de 2027.</div></div>
+  </div>
+  <div class="brasileirao-tabs">
+    <button type="button" class="active" data-br-year="2026">TEMPORADA 2026</button>
+    <button type="button" data-br-year="2027">TEMPORADA 2027</button>
+  </div>
+  <p class="brasileirao-note" id="brasileiraoNote">Classificação final da Série A 2026 — 38 rodadas.</p>
+  <div class="panel">
+    <div class="panel-title"><h3 id="brasileiraoTitle">CLASSIFICAÇÃO FINAL — 2026</h3><span id="brasileiraoStatus">ENCERRADO</span></div>
+    <div class="table-wrap"><table class="brasileirao-table">
+      <thead><tr><th>Pos.</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead>
+      <tbody id="brasileiraoBody"></tbody>
+    </table></div>
+  </div>
+</section>
 <section class="anchor" id="temporadas"><div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Temporadas</h2><div class="sub">Selecione uma temporada para consultar as informações.</div></div></div><div class="season-selector"><a class="season-option active" href="#historico2026">2026</a><a class="season-option" href="#temporada2027">2027</a></div><div class="panel" id="historico2026"><div class="panel-title"><h3>Temporada 2026</h3><span>38 RODADAS</span></div><div class="quick-links"><a class="quick" href="#classificacao"><b>Campeão geral</b><small id="champion">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 1º turno</b><small id="champion1">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 2º turno</b><small id="champion2">Consultar classificação</small></a><a class="quick" href="#premiacao"><b>Mito do ano</b><small>Real paulouensi — Francisco Nunes</small></a></div></div></section>
 <section class="anchor" id="premiacao"><div class="section-head"><div><div class="eyebrow">Reconhecimento</div><h2>Premiação</h2><div class="sub">Premiação da classificação geral e destaque individual da temporada 2026.</div></div></div>
 <div class="panel"><div class="panel-title"><h3>TOP 5 — Premiação geral</h3><span>TEMPORADA 2026</span></div><div class="table-wrap"><table><thead><tr><th>Colocação</th><th>Time</th><th>Premiação</th></tr></thead><tbody id="premiacaoTop5"><tr><td colspan="3" class="empty">Carregando classificação...</td></tr></tbody></table></div>
@@ -106,7 +143,16 @@ function renderRanking(mode='geral'){let rows=mode==='geral'?dados.classificacao
 function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00','R$ 500,00','R$ 400,00'];const top=(dados?.classificacaoGeral||[]).slice(0,5);document.getElementById('premiacaoTop5').innerHTML=top.map((r,i)=>`<tr><td>${i+1}º lugar</td><td class="team">${esc(r.time)}</td><td class="num">${premios[i]}</td></tr>`).join('');}
 function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
 fetch('./dados-2026.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dados=d;document.getElementById('status').textContent='Dados da temporada carregados';document.getElementById('participantes').textContent=d.participantes;let sel=document.getElementById('roundSelect');for(let i=1;i<=d.rodadas;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'ª rodada';sel.appendChild(o)}sel.value=d.rodadas;renderRanking();renderPremiacao();renderRound(d.rodadas);document.getElementById('champion').textContent=d.classificacaoGeral[0]?.time||'—';document.getElementById('champion1').textContent=d.classificacaoTurnos['1º Turno']?.[0]?.time||'—';document.getElementById('champion2').textContent=d.classificacaoTurnos['2º Turno']?.[0]?.time||'—';}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar os dados';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Confira se dados-2026.json está publicado junto com index.html.</td></tr>';});
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));const mobileMenuButton=document.getElementById('menuBtn');
+const mobileNav=document.getElementById('nav');
+mobileMenuButton.addEventListener('click',()=>{
+  const opened=mobileNav.classList.toggle('open');
+  mobileMenuButton.setAttribute('aria-expanded',String(opened));
+});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  mobileMenuButton.setAttribute('aria-expanded','false');
+}));
 
 const openRegistration=document.getElementById('openRegistration');
 const registrationSection=document.getElementById('inscricao2027');
@@ -127,10 +173,72 @@ if(closeRegistration&&registrationSection){
 }
 const registrationForm=document.getElementById('registrationForm');
 if(registrationForm){
-  registrationForm.addEventListener('submit',(event)=>{
+  const registrationEndpoint='https://script.google.com/macros/s/AKfycbzPKwvojHzrg4SJ78CddC21gWn2hDjLWFcN6-gUZ90gtJHKktmKlY2HOl_W2TwF3d4LFA/exec';
+  registrationForm.addEventListener('submit',async(event)=>{
     event.preventDefault();
     const feedback=document.getElementById('registrationFeedback');
-    feedback.textContent='O formulário está pronto, mas o recebimento das inscrições ainda depende da conexão com a planilha Google. Envie o link de implantação do Apps Script para ativarmos o envio.';
+    const submitButton=registrationForm.querySelector('button[type="submit"]');
+    const formData=new FormData(registrationForm);
+    const payload={
+      nome:String(formData.get('nome')||'').trim(),
+      time:String(formData.get('time')||'').trim(),
+      usuario:String(formData.get('usuario')||'').trim(),
+      whatsapp:String(formData.get('whatsapp')||'').trim()
+    };
+    if(!payload.nome||!payload.time||!payload.usuario||!payload.whatsapp){
+      feedback.textContent='Preencha todos os campos obrigatórios.';
+      return;
+    }
+    submitButton.disabled=true;
+    submitButton.textContent='ENVIANDO...';
+    feedback.textContent='Enviando sua inscrição...';
+    try{
+      await fetch(registrationEndpoint,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)
+      });
+      feedback.textContent='INSCRIÇÃO ENVIADA COM SUCESSO!';
+      registrationForm.reset();
+    }catch(error){
+      feedback.textContent='Não foi possível enviar a inscrição. Verifique sua conexão e tente novamente.';
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent='ENVIAR INSCRIÇÃO';
+    }
   });
 }
+
+const brasileirao2026 = [
+["Flamengo",82,38,24,10,4,76,33,43],["Palmeiras",75,38,21,12,5,65,30,35],
+["Cruzeiro",72,38,22,6,10,63,52,11],["Fluminense",63,38,18,9,11,58,45,13],
+["Bahia",60,38,16,12,10,54,48,6],["Athletico-PR",58,38,16,10,12,57,51,6],
+["Santos",56,38,15,11,12,58,53,5],["Red Bull Bragantino",53,38,15,8,15,48,43,5],
+["Vasco",53,38,15,8,15,52,52,0],["Atlético-MG",52,38,14,10,14,46,45,1],
+["São Paulo",49,38,13,10,15,44,43,1],["Corinthians",47,38,12,11,15,47,44,3],
+["Coritiba",47,38,12,11,15,44,55,-11],["Vitória",44,38,12,8,18,44,60,-16],
+["Mirassol",44,38,11,11,16,42,50,-8],["Grêmio",44,38,11,11,16,42,50,-8],
+["Botafogo",43,38,11,10,17,48,64,-16],["Internacional",41,38,10,11,17,44,52,-8],
+["Remo",32,38,7,11,20,42,67,-25],["Chapecoense",25,38,5,10,23,37,74,-37]
+];
+const brasileirao2027 = ["Athletico-PR","Atlético-MG","Bahia","Corinthians","Coritiba","Cruzeiro","Flamengo","Fluminense","Fortaleza","Grêmio","Juventude","Mirassol","Novorizontino","Palmeiras","Red Bull Bragantino","Santos","São Paulo","Vasco","Vila Nova","Vitória"];
+function renderBrasileirao(year){
+  const body=document.getElementById('brasileiraoBody');
+  const note=document.getElementById('brasileiraoNote');
+  const title=document.getElementById('brasileiraoTitle');
+  const status=document.getElementById('brasileiraoStatus');
+  document.querySelectorAll('[data-br-year]').forEach(b=>b.classList.toggle('active',b.dataset.brYear===year));
+  if(year==='2026'){
+    note.textContent='Classificação final da Série A 2026 — 38 rodadas.';
+    title.textContent='CLASSIFICAÇÃO FINAL — 2026'; status.textContent='ENCERRADO';
+    body.innerHTML=brasileirao2026.map((r,i)=>`<tr class="${i<4?'zone-lib':i<6?'zone-sula':i>=16?'zone-relegation':''}"><td>${i+1}º</td><td class="club">${r[0]}</td>${r.slice(1).map(v=>`<td>${v>0?'+':''}${v}</td>`).join('')}</tr>`).join('');
+  }else{
+    note.textContent='Os 20 clubes confirmados estão cadastrados. A classificação começará zerada e será atualizada conforme os jogos de 2027.';
+    title.textContent='PARTICIPANTES — 2027'; status.textContent='AGUARDANDO INÍCIO';
+    body.innerHTML=brasileirao2027.map((name,i)=>`<tr><td>${i+1}º</td><td class="club">${name}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('');
+  }
+}
+document.querySelectorAll('[data-br-year]').forEach(b=>b.addEventListener('click',()=>renderBrasileirao(b.dataset.brYear)));
+renderBrasileirao('2026');
 </script></body></html>
