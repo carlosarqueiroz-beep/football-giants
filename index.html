@@ -121,7 +121,7 @@
     </table></div>
   </div>
 </section>
-\n<section class="anchor" id="temporadas"><div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Temporadas</h2><div class="sub">Selecione uma temporada para consultar as informações.</div></div></div><div class="season-selector"><a class="season-option active" href="#historico2026">2026</a><a class="season-option" href="#temporada2027">2027</a></div><div class="panel" id="historico2026"><div class="panel-title"><h3>Temporada 2026</h3><span>38 RODADAS</span></div><div class="quick-links"><a class="quick" href="#classificacao"><b>Campeão geral</b><small id="champion">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 1º turno</b><small id="champion1">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 2º turno</b><small id="champion2">Consultar classificação</small></a><a class="quick" href="#premiacao"><b>Mito do ano</b><small>Real paulouensi — Francisco Nunes</small></a></div></div></section>
+<section class="anchor" id="temporadas"><div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Temporadas</h2><div class="sub">Selecione uma temporada para consultar as informações.</div></div></div><div class="season-selector"><a class="season-option active" href="#historico2026">2026</a><a class="season-option" href="#temporada2027">2027</a></div><div class="panel" id="historico2026"><div class="panel-title"><h3>Temporada 2026</h3><span>38 RODADAS</span></div><div class="quick-links"><a class="quick" href="#classificacao"><b>Campeão geral</b><small id="champion">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 1º turno</b><small id="champion1">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 2º turno</b><small id="champion2">Consultar classificação</small></a><a class="quick" href="#premiacao"><b>Mito do ano</b><small>Real paulouensi — Francisco Nunes</small></a></div></div></section>
 <section class="anchor" id="premiacao"><div class="section-head"><div><div class="eyebrow">Reconhecimento</div><h2>Premiação</h2><div class="sub">Premiação da classificação geral e destaque individual da temporada 2026.</div></div></div>
 <div class="panel"><div class="panel-title"><h3>TOP 5 — Premiação geral</h3><span>TEMPORADA 2026</span></div><div class="table-wrap"><table><thead><tr><th>Colocação</th><th>Time</th><th>Premiação</th></tr></thead><tbody id="premiacaoTop5"><tr><td colspan="3" class="empty">Carregando classificação...</td></tr></tbody></table></div>
 <div class="panel-title"><h3>Mito do Ano</h3><span>PREMIAÇÃO: R$ 200,00</span></div><div class="table-wrap"><table><thead><tr><th>Categoria</th><th>Time</th><th>Participante</th><th>Pontuação</th><th>Rodada</th><th>Prêmio</th></tr></thead><tbody><tr><td>Mito do Ano</td><td class="team">Real paulouensi</td><td>Francisco Nunes</td><td class="num">150,48</td><td>19ª</td><td class="num">R$ 200,00</td></tr></tbody></table></div></div></section>
@@ -155,10 +155,40 @@ if(closeRegistration&&registrationSection){
 }
 const registrationForm=document.getElementById('registrationForm');
 if(registrationForm){
-  registrationForm.addEventListener('submit',(event)=>{
+  const registrationEndpoint='https://script.google.com/macros/s/AKfycbzPKwvojHzrg4SJ78CddC21gWn2hDjLWFcN6-gUZ90gtJHKktmKlY2HOl_W2TwF3d4LFA/exec';
+  registrationForm.addEventListener('submit',async(event)=>{
     event.preventDefault();
     const feedback=document.getElementById('registrationFeedback');
-    feedback.textContent='O formulário está pronto, mas o recebimento das inscrições ainda depende da conexão com a planilha Google. Envie o link de implantação do Apps Script para ativarmos o envio.';
+    const submitButton=registrationForm.querySelector('button[type="submit"]');
+    const formData=new FormData(registrationForm);
+    const payload={
+      nome:String(formData.get('nome')||'').trim(),
+      time:String(formData.get('time')||'').trim(),
+      usuario:String(formData.get('usuario')||'').trim(),
+      whatsapp:String(formData.get('whatsapp')||'').trim()
+    };
+    if(!payload.nome||!payload.time||!payload.usuario||!payload.whatsapp){
+      feedback.textContent='Preencha todos os campos obrigatórios.';
+      return;
+    }
+    submitButton.disabled=true;
+    submitButton.textContent='ENVIANDO...';
+    feedback.textContent='Enviando sua inscrição...';
+    try{
+      await fetch(registrationEndpoint,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)
+      });
+      feedback.textContent='Solicitação enviada. A resposta do Google Apps Script não pode ser lida pelo navegador; confirme o registro na planilha de inscrições.';
+      registrationForm.reset();
+    }catch(error){
+      feedback.textContent='Não foi possível enviar a inscrição. Verifique sua conexão e tente novamente.';
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent='ENVIAR INSCRIÇÃO';
+    }
   });
 }
 
