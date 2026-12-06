@@ -55,6 +55,22 @@
   .menu{position:relative;z-index:1001}
 }
 #brasileirao{scroll-margin-top:105px}
+
+/* Tabela de classificação da Football Giants: ajuste automático em telas pequenas */
+@media(max-width:600px){
+  #classificacao .table-wrap{width:100%;overflow-x:hidden}
+  #classificacao .table-wrap table{width:100%;min-width:0;table-layout:fixed}
+  #classificacao .table-wrap th,
+  #classificacao .table-wrap td{padding:10px 7px;font-size:12px}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:13%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:59%;white-space:normal;overflow-wrap:anywhere}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:28%;text-align:right;white-space:nowrap}
+  #classificacao .table-wrap th{font-size:9px;letter-spacing:.5px}
+  #classificacao .table-wrap td{line-height:1.35}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
