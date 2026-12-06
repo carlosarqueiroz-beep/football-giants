@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0d10">
+<title>Football Giants | Portal Oficial</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2129;--gold:#e8b94f;--gold2:#f6d98b;--text:#f5f6f7;--muted:#9ca6b2;--line:#2a313b;--green:#69c58a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px}.crest{width:42px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 15%,92% 76%,50% 100%,8% 76%,0 15%);background:linear-gradient(145deg,var(--gold2),#9b6d1c);color:#101216;font-size:20px}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:3px}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:13px;color:#c7cdd4}nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px}
+.hero{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(232,185,79,.18),transparent 35%),linear-gradient(110deg,#111820 0%,#0b0d10 65%);border-bottom:1px solid var(--line)}
+.hero:after{content:"FG";position:absolute;right:5%;bottom:-90px;font-size:360px;font-weight:1000;color:rgba(255,255,255,.025);letter-spacing:-30px}
+.hero-content{position:relative;z-index:1;padding:75px 0;max-width:720px}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:18px 0;font-weight:950;letter-spacing:-2px}
+h1 span{color:var(--gold)}.lead{color:#b8c0c9;max-width:560px;line-height:1.7;font-size:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:7px;font-weight:800;font-size:12px;letter-spacing:.6px;border:1px solid var(--gold);background:var(--gold);color:#111}
+.btn.secondary{background:transparent;color:var(--text);border-color:#505965}
+main{padding:42px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+h2{font-size:25px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
+.status{display:inline-flex;align-items:center;gap:8px;color:#cbd4dc;font-size:11px;border:1px solid var(--line);background:var(--panel);padding:9px 12px;border-radius:30px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 42px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:19px;min-height:120px}
+.card .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.card .value{font-size:27px;font-weight:900;margin-top:13px;color:var(--gold)}.card .hint{font-size:11px;color:#87919d;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-title{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel-title h3{font-size:15px;margin:0}.panel-title span{font-size:10px;color:var(--gold);letter-spacing:1px}
+.empty{padding:35px 22px;text-align:center;color:var(--muted);line-height:1.6;font-size:13px}
+.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:6px}
+.quick-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.quick{padding:15px;background:#1b2129;border:1px solid var(--line);border-radius:9px}.quick b{display:block;font-size:13px;margin-bottom:5px}.quick small{color:var(--muted);font-size:11px}
+section.anchor{scroll-margin-top:95px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#101419;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu{display:block}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hero{min-height:390px}.hero:after{font-size:220px;right:-15px}}
+@media(max-width:440px){.cards{grid-template-columns:1fr 1fr;gap:8px}.card{padding:14px}.card .value{font-size:22px}.section-head{align-items:flex-start;flex-direction:column}.brand{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a>
+  <button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+  <nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#liga">A LIGA</a></nav>
+ </div>
+</header>
+<section class="hero anchor" id="inicio"><div class="wrap hero-content">
+ <div class="eyebrow">Competição • Estratégia • Paixão</div>
+ <h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1>
+ <p class="lead">O portal oficial da Football Giants. Acompanhe a classificação, os destaques das rodadas, os campeões e a história de cada temporada.</p>
+ <div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div>
+</div></section>
+<main class="wrap">
+ <section class="anchor" id="classificacao">
+  <div class="section-head"><div><div class="eyebrow">Painel da competição</div><h2>Classificação</h2><div class="sub">Dados oficiais serão carregados após configurar a integração com o Cartola FC.</div></div><div class="status"><i class="dot"></i> Integração pendente</div></div>
+  <div class="cards">
+   <div class="card"><div class="label">Temporada selecionada</div><div class="value">2026</div><div class="hint">Histórico da liga</div></div>
+   <div class="card"><div class="label">Participantes</div><div class="value">—</div><div class="hint">Aguardando sincronização</div></div>
+   <div class="card"><div class="label">Rodada atual</div><div class="value">—</div><div class="hint">Aguardando sincronização</div></div>
+   <div class="card"><div class="label">Última atualização</div><div class="value">—</div><div class="hint">Ainda não conectado</div></div>
+  </div>
+ </section>
+ <div class="grid2">
+  <section class="panel anchor" id="temporadas">
+   <div class="panel-title"><h3>Temporadas da Football Giants</h3><span>HISTÓRICO</span></div>
+   <div class="empty"><strong>Temporada 2026</strong>O histórico será organizado aqui com classificação final, campeões simbólicos dos turnos, mito do ano e premiações.</div>
+  </section>
+  <section class="panel anchor" id="premiacao">
+   <div class="panel-title"><h3>Premiação</h3><span>RECONHECIMENTO</span></div>
+   <div class="empty"><strong>Premiação geral</strong>Os valores e vencedores serão exibidos após o cadastro e a validação dos dados oficiais da temporada.</div>
+  </section>
+ </div>
+ <section class="panel anchor" id="liga" style="margin-top:16px">
+  <div class="panel-title"><h3>Explore a liga</h3><span>FOOTBALL GIANTS</span></div>
+  <div class="quick-links">
+   <a class="quick" href="#classificacao"><b>Classificação geral</b><small>Ranking dos participantes</small></a>
+   <a class="quick" href="#temporadas"><b>Primeiro e segundo turno</b><small>Disputa por turnos</small></a>
+   <a class="quick" href="#premiacao"><b>Mito da rodada</b><small>Destaques de cada rodada</small></a>
+   <a class="quick" href="#temporadas"><b>Histórico de campeões</b><small>Memória das temporadas</small></a>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> FOOTBALL GIANTS • TODOS OS DIREITOS RESERVADOS</span><span>Competição, estratégia e paixão pelo futebol.</span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
