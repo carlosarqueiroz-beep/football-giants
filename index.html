@@ -24,7 +24,7 @@
 .registration-action button{font:inherit}
 .registration-form-section{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0 0 42px!important;padding:0!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;scroll-margin-top:95px}
 .registration-form-section[hidden]{display:none!important}
-.registration-form-panel{display:block!important;box-sizing:border-box!important;width:min(100%,1050px)!important;max-width:1050px!important;margin:0 auto 42px!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;overflow:hidden}
+.registration-form-panel{display:block!important;box-sizing:border-box!important;width:min(1475px,calc(100vw - 80px))!important;max-width:1475px!important;margin:0 auto 42px!important;position:relative!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;float:none!important;overflow:hidden}
 .registration-form-panel .panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .registration-form{padding:20px}
 .form-intro{color:#b8c0c9;line-height:1.7;margin:0 0 22px}
@@ -35,7 +35,7 @@
 .form-notice{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0}
 .form-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:6px;padding:7px 10px;cursor:pointer}
 .form-feedback{font-size:14px;color:#69c58a;font-weight:800;line-height:1.5}
-@media(max-width:650px){.registration-form-panel{width:calc(100% - 24px)!important;max-width:600px!important;margin:0 auto 28px!important}.form-grid{grid-template-columns:1fr}.registration-form{padding:16px}}
+@media(max-width:1024px){.registration-form-panel{width:calc(100vw - 48px)!important;max-width:900px!important;margin:0 auto 32px!important;left:50%!important;transform:translateX(-50%)!important}}@media(max-width:650px){.registration-form-panel{width:calc(100vw - 28px)!important;max-width:none!important;margin:0 auto 28px!important;left:50%!important;transform:translateX(-50%)!important}.form-grid{grid-template-columns:1fr}.registration-form{padding:16px}}
 
 .brasileirao-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .brasileirao-tabs button{min-width:100px;font-weight:800}
