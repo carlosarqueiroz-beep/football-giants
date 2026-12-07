@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0d10"><title>Football Giants | Portal Oficial</title>
+<style>
+:root{--bg:#0b0d10;--panel:#14181e;--panel2:#1b2129;--gold:#e8b94f;--gold2:#f6d98b;--text:#f5f6f7;--muted:#9ca6b2;--line:#2a313b;--green:#69c58a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px}.crest{width:42px;height:48px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 15%,92% 76%,50% 100%,8% 76%,0 15%);background:linear-gradient(145deg,var(--gold2),#9b6d1c);color:#101216;font-size:20px}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:3px}nav{display:flex;gap:20px;align-items:center}nav a{font-size:12px;color:#c7cdd4;font-weight:700}nav a:hover{color:var(--gold)}.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.hero{position:relative;overflow:hidden;min-height:390px;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(232,185,79,.18),transparent 35%),linear-gradient(110deg,#111820 0%,#0b0d10 65%);border-bottom:1px solid var(--line)}.hero:after{content:"FG";position:absolute;right:5%;bottom:-90px;font-size:360px;font-weight:1000;color:rgba(255,255,255,.025);letter-spacing:-30px}.hero-content{position:relative;z-index:1;padding:65px 0;max-width:720px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:11px;text-transform:uppercase}h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:18px 0;font-weight:950;letter-spacing:-2px}h1 span{color:var(--gold)}.lead{color:#b8c0c9;max-width:600px;line-height:1.7;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;padding:13px 19px;border-radius:7px;font-weight:800;font-size:12px;letter-spacing:.6px;border:1px solid var(--gold);background:var(--gold);color:#111}.btn.secondary{background:transparent;color:var(--text);border-color:#505965}main{padding:38px 0 70px}section.anchor{scroll-margin-top:100px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}h2{font-size:25px;margin:0 0 7px}.sub,.muted{color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 35px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.card{padding:18px}.card .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.card .value{font-size:27px;font-weight:900;margin-top:10px;color:var(--gold)}.panel{overflow:hidden;margin:18px 0}.panel-title{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel-title h3{font-size:16px;margin:0}.panel-title span{font-size:10px;color:var(--gold);letter-spacing:1px}.controls{display:flex;gap:8px;flex-wrap:wrap}button,select{background:#202832;color:white;border:1px solid #46515e;border-radius:7px;padding:10px 13px;cursor:pointer}button.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:800}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:430px}th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}td.num{text-align:right;font-variant-numeric:tabular-nums}.pos{color:var(--gold);font-weight:900;width:55px}.team{font-weight:700}.top-five{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:16px}.podium{background:linear-gradient(145deg,#252b33,#171c22);border:1px solid #414955;border-radius:10px;padding:16px 12px;text-align:center;min-width:0}.podium.first{border-color:var(--gold);background:linear-gradient(145deg,#493819,#1b2026);transform:translateY(-4px)}.medal{font-size:25px;margin-bottom:8px}.rank{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px}.podium .name{font-size:12px;font-weight:800;line-height:1.35;margin:8px 0;overflow-wrap:anywhere}.points{font-size:18px;font-weight:900;color:var(--gold)}.quick-links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px}.quick{padding:15px;background:#1b2129;border:1px solid var(--line);border-radius:9px}.quick b{display:block;font-size:13px;margin-bottom:5px}.quick small{color:var(--muted);font-size:11px}.empty{padding:25px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#101419;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav nav.open{display:flex}.menu{display:block}.top-five{grid-template-columns:repeat(2,1fr)}.podium.first{transform:none}.quick-links{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.hero{min-height:350px}.hero:after{font-size:220px;right:-15px}.section-head{align-items:flex-start;flex-direction:column}.top-five{grid-template-columns:1fr 1fr}.brand{font-size:12px}}
+
+.registration-2027{margin:28px auto 42px;padding:clamp(22px,4vw,38px);border:1px solid rgba(232,185,79,.55);border-radius:14px;background:radial-gradient(ellipse at 85% 15%,rgba(232,185,79,.17),transparent 42%),linear-gradient(130deg,#20252b,#12171d)}
+.registration-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}
+.registration-2027 h2{font-size:clamp(27px,4vw,38px);margin:10px 0;color:var(--text)}
+.registration-2027 .lead{margin:0}
+.registration-price{padding:20px;border-radius:11px;background:rgba(0,0,0,.22);border:1px solid var(--line);text-align:center}
+.registration-price small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:800}
+.registration-price strong{display:block;color:var(--gold);font-size:clamp(30px,4vw,42px);margin:8px 0}
+.registration-status{display:inline-flex;align-items:center;gap:8px;color:#8be0a8;font-size:11px;font-weight:900;letter-spacing:1px}
+.registration-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#69c58a;box-shadow:0 0 10px #69c58a}
+.regulation-note{margin-top:18px;color:#b8c0c9;font-size:12px;line-height:1.6}
+.registration-action{margin-top:18px}
+.registration-action .btn{cursor:pointer}
+@media(max-width:700px){.registration-grid{grid-template-columns:1fr}.registration-price{text-align:left}}
+
+.season-selector{display:flex;gap:10px;margin:16px 0 18px;flex-wrap:wrap}
+.season-option{display:inline-flex;justify-content:center;align-items:center;min-width:110px;padding:11px 22px;border:1px solid #46515e;border-radius:7px;background:#202832;color:#c7cdd4;font-size:12px;font-weight:900;letter-spacing:.7px;transition:.2s}
+.season-option:hover,.season-option.active{background:var(--gold);border-color:var(--gold);color:#111}
+
+.registration-action button{font:inherit}
+.registration-form-section{display:block!important;box-sizing:border-box!important;width:min(1180px,92%)!important;max-width:1180px!important;margin:0 auto 42px!important;padding:0!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;scroll-margin-top:95px}
+.registration-form-section[hidden]{display:none!important}
+.registration-form-panel{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0 auto 42px!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;overflow:hidden}
+.registration-form-panel .panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.registration-form{padding:20px}
+.form-intro{color:#b8c0c9;line-height:1.7;margin:0 0 22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid label{display:flex;flex-direction:column;gap:8px;color:#dce1e7;font-size:12px;font-weight:800}
+.form-grid input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#0e1217;color:var(--text);font:inherit;outline:none}
+.form-grid input:focus{border-color:var(--gold)}
+.form-notice{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0}
+.form-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:6px;padding:7px 10px;cursor:pointer}
+.form-feedback{font-size:14px;color:#69c58a;font-weight:800;line-height:1.5}
+@media(max-width:1024px){.registration-form-section{width:94%!important}.registration-form-panel{width:100%!important;margin:0 auto 32px!important}}@media(max-width:650px){.registration-form-section{width:94%!important}.registration-form-panel{width:100%!important;margin:0 auto 28px!important}.form-grid{grid-template-columns:1fr}.registration-form{padding:16px}}
+
+.brasileirao-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.brasileirao-tabs button{min-width:100px;font-weight:800}
+.brasileirao-note{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 14px}
+.brasileirao-table td:first-child{font-weight:900;color:var(--gold);width:48px}
+.brasileirao-table td.club{font-weight:700;color:var(--text)}
+.brasileirao-table tr.zone-lib{background:rgba(105,197,138,.08)}
+.brasileirao-table tr.zone-sula{background:rgba(232,185,79,.055)}
+.brasileirao-table tr.zone-relegation{background:rgba(220,80,80,.08)}
+.brasileirao-table th,.brasileirao-table td{white-space:nowrap;padding:11px 12px}
+
+/* Ajuste de navegação mobile */
+@media(max-width:850px){
+  .nav{position:relative}
+  .nav nav.open{display:flex!important;position:absolute;top:100%;left:0;right:0;z-index:1000;max-height:75vh;overflow-y:auto}
+  .nav nav.open a{display:block;width:100%;padding:10px 0;font-size:14px}
+  .menu{position:relative;z-index:1001}
+}
+#brasileirao{scroll-margin-top:105px}
+
+/* Tabela de classificação da Football Giants: ajuste automático em telas pequenas */
+@media(max-width:600px){
+  #classificacao .table-wrap{width:100%;overflow-x:hidden}
+  #classificacao .table-wrap table{width:100%;min-width:0;table-layout:fixed}
+  #classificacao .table-wrap th,
+  #classificacao .table-wrap td{padding:10px 7px;font-size:12px}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:13%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:59%;white-space:normal;overflow-wrap:anywhere}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:28%;text-align:right;white-space:nowrap}
+  #classificacao .table-wrap th{font-size:9px;letter-spacing:.5px}
+  #classificacao .table-wrap td{line-height:1.35}
+}
+
+/* Ajuste responsivo de todas as tabelas */
+@media(max-width:600px){
+  .table-wrap{width:100%;max-width:100%;overflow-x:hidden}
+  .table-wrap table{width:100%!important;min-width:0!important;table-layout:fixed}
+  .table-wrap th,.table-wrap td{padding:9px 6px!important;font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere;word-break:normal}
+  .table-wrap th{font-size:9px!important;letter-spacing:.3px}
+  #classificacao .table-wrap th:first-child,#classificacao .table-wrap td.pos{width:13%}
+  #classificacao .table-wrap th:nth-child(2),#classificacao .table-wrap td.team{width:59%}
+  #classificacao .table-wrap th:nth-child(3),#classificacao .table-wrap td.num{width:28%;text-align:right}
+  #premiacao .table-wrap table{table-layout:auto}
+  #premiacao .table-wrap th,#premiacao .table-wrap td{font-size:10px!important;padding:8px 5px!important}
+  #brasileirao .brasileirao-table{table-layout:fixed}
+  #brasileirao .brasileirao-table th:nth-child(5),#brasileirao .brasileirao-table th:nth-child(6),#brasileirao .brasileirao-table th:nth-child(7),#brasileirao .brasileirao-table th:nth-child(8),#brasileirao .brasileirao-table th:nth-child(9),
+  #brasileirao .brasileirao-table td:nth-child(5),#brasileirao .brasileirao-table td:nth-child(6),#brasileirao .brasileirao-table td:nth-child(7),#brasileirao .brasileirao-table td:nth-child(8),#brasileirao .brasileirao-table td:nth-child(9){display:none}
+  #brasileirao .brasileirao-table th:nth-child(1),#brasileirao .brasileirao-table td:nth-child(1){width:13%}
+  #brasileirao .brasileirao-table th:nth-child(2),#brasileirao .brasileirao-table td:nth-child(2){width:49%}
+  #brasileirao .brasileirao-table th:nth-child(3),#brasileirao .brasileirao-table td:nth-child(3),#brasileirao .brasileirao-table th:nth-child(4),#brasileirao .brasileirao-table td:nth-child(4),#brasileirao .brasileirao-table th:nth-child(10),#brasileirao .brasileirao-table td:nth-child(10){width:12%;text-align:center}
+}
+
+/* RESPONSIVIDADE: mantém as tabelas no formato original em desktop, tablet e celular */
+.table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.table-wrap table{
+  width:100%;
+  border-collapse:collapse;
+}
+.table-wrap th,
+.table-wrap td{
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+
+/* Tablets */
+@media (min-width:601px) and (max-width:1024px){
+  .wrap{width:94%}
+  th,td{padding:10px 9px;font-size:12px}
+  .brasileirao-table{min-width:680px}
+  #premiacao .table-wrap table{min-width:560px}
+}
+
+/* Celulares */
+@media (max-width:600px){
+  .wrap{width:94%}
+  main{padding:24px 0 48px}
+  .panel{border-radius:10px}
+  .panel-title{padding:14px 12px}
+  .panel-title h3{font-size:14px}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  .table-wrap table{width:100%;min-width:0}
+  .table-wrap th,
+  .table-wrap td{
+    padding:9px 7px;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .table-wrap th{font-size:9px;letter-spacing:.45px}
+  /* Classificação Football Giants: todas as três colunas cabem na tela */
+  #classificacao .table-wrap{overflow-x:hidden}
+  #classificacao .table-wrap table{table-layout:fixed}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:14%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:58%;white-space:normal;overflow-wrap:anywhere}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:28%;text-align:right;white-space:nowrap}
+  /* Premiação: mantém as colunas e permite deslizar se necessário */
+  #premiacao .table-wrap table{min-width:520px}
+  #premiacao .table-wrap th,
+  #premiacao .table-wrap td{font-size:10px;padding:9px 7px}
+  /* Brasileirão: preserva todas as 10 colunas; deslize horizontal no celular */
+  #brasileirao .table-wrap table{min-width:680px}
+  #brasileirao .brasileirao-table th,
+  #brasileirao .brasileirao-table td{white-space:nowrap;padding:9px 8px;font-size:10px}
+  /* Resultados por rodada: duas colunas ajustadas à largura */
+  #rodadas .table-wrap{overflow-x:hidden}
+  #rodadas .table-wrap table{table-layout:fixed}
+  #rodadas .table-wrap th:first-child,
+  #rodadas .table-wrap td:first-child{width:68%;white-space:normal;overflow-wrap:anywhere}
+  #rodadas .table-wrap th:last-child,
+  #rodadas .table-wrap td:last-child{width:32%;text-align:right;white-space:nowrap}
+  .top-five{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+  .podium{padding:12px 8px}
+  .podium .name{font-size:11px}
+}
+
+/* Telas muito estreitas */
+@media (max-width:380px){
+  .table-wrap th,.table-wrap td{padding:8px 5px;font-size:10px}
+  #classificacao .table-wrap th,
+  #classificacao .table-wrap td{font-size:10px}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:13%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:57%}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:30%}
+}
+
+
+.crest-logo{
+  display:block;
+  width:48px;
+  height:52px;
+  object-fit:contain;
+  flex:0 0 auto;
+}
+@media(max-width:600px){
+  .crest-logo{width:48px;height:52px}
+}
+
+
+.regulation-link{
+  display:inline-block;
+  margin-top:8px;
+  color:var(--gold,#e8b94f);
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.regulation-link:hover{opacity:.82}
+
+
+.terms-accept{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:16px 0 20px;
+  color:var(--text,#f4f4f4);
+  font-size:14px;
+  line-height:1.5;
+  cursor:pointer;
+}
+.terms-accept input{
+  flex:0 0 auto;
+  width:18px;
+  height:18px;
+  margin:2px 0 0;
+  accent-color:var(--gold,#e8b94f);
+}
+.terms-accept .regulation-link{margin:0}
+
+
+.regulation-open{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.reg-modal{display:none;position:fixed;inset:0;z-index:5000}
+.reg-modal.is-open{display:block}
+.reg-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.82)}
+.reg-modal-dialog{position:relative;display:flex;flex-direction:column;width:min(760px,calc(100% - 28px));max-height:88vh;margin:6vh auto;background:#14191f;border:1px solid #343b45;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden;color:#f4f6f8}
+.reg-modal-header,.reg-modal-footer{padding:16px 20px;border-bottom:1px solid #303741}
+.reg-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reg-modal-close{background:transparent;color:#fff;border:1px solid #46505c;border-radius:8px;font-size:25px;width:40px;height:40px;cursor:pointer}
+.reg-modal-content{padding:20px;overflow:auto;line-height:1.65}
+.reg-modal-content h2{font-size:22px;margin:0 0 18px;color:var(--gold,#e8b94f)}
+.reg-modal-content h3{font-size:16px;margin:22px 0 8px;color:#fff}
+.reg-modal-content p{margin:8px 0;color:#d6dbe1}
+.reg-modal-note{padding:12px;background:#2b2617;border-left:3px solid var(--gold,#e8b94f)}
+.reg-modal-date{text-align:right;margin-top:24px!important}
+.reg-modal-footer{border-top:1px solid #303741;border-bottom:0}
+.reg-modal-accept{margin:0 0 14px}
+#confirmRegulationAccept:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.reg-modal-dialog{width:calc(100% - 16px);max-height:92vh;margin:4vh auto}.reg-modal-content{padding:15px}.reg-modal-header,.reg-modal-footer{padding:13px}}
+
+</style></head><body>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><img class="crest-logo" src="data:image/png;base64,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" alt="Escudo Football Giants"><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
+<section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
+
+<section class="wrap anchor registration-2027" id="temporada2027">
+  <div class="registration-grid">
+    <div>
+      <div class="registration-status">INSCRIÇÕES ABERTAS</div>
+      <h2>TEMPORADA 2027</h2>
+      <p class="lead">Uma nova temporada está chegando. Prepare seu time e venha disputar mais uma edição da Football Giants!</p>
+      <p class="regulation-note"><strong>Em caso de dúvidas, consulte o regulamento oficial da liga.</strong><br><button class="regulation-link regulation-open" type="button" data-open-regulation>LER REGULAMENTO 2027</button></p>
+      <div class="registration-action">
+        <button class="btn" type="button" id="openRegistration">QUERO ME INSCREVER</button>
+      </div>
+    </div>
+    <div class="registration-price">
+      <small>VALOR DA INSCRIÇÃO</small>
+      <strong>R$ 100,00</strong>
+      <small>TEMPORADA 2027</small>
+    </div>
+  </div>
+</section>
+
+<section class="wrap anchor registration-form-section" id="inscricao2027" hidden>
+  <div class="panel registration-form-panel">
+    <div class="panel-title">
+      <h3>FORMULÁRIO DE INSCRIÇÃO — FOOTBALL GIANTS 2027</h3>
+      <button type="button" class="form-close" id="closeRegistration" aria-label="Fechar formulário">✕</button>
+    </div>
+    <form id="registrationForm" class="registration-form">
+      <p class="form-intro">Preencha os dados abaixo para solicitar sua participação na temporada 2027. A taxa de inscrição é de <strong>R$ 100,00</strong>.</p>
+      <div class="form-grid">
+        <label>Nome do participante *
+          <input name="nome" type="text" autocomplete="name" required placeholder="Seu nome completo">
+        </label>
+        <label>Nome do time no Cartola *
+          <input name="time" type="text" required placeholder="Nome do seu time">
+        </label>
+        <label>Usuário do Cartola *
+          <input name="usuario" type="text" required placeholder="Seu usuário no Cartola">
+        </label>
+        <label>WhatsApp *
+          <input name="whatsapp" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
+        </label>
+      </div>
+      
+      <label class="terms-accept">
+        <input type="checkbox" name="aceiteRegulamento" value="sim" required>
+        <span>Li e aceito todos os termos do <button class="regulation-link regulation-open" type="button" data-open-regulation>Regulamento da Football Giants 2027</button>.</span>
+      </label>
+      <button class="btn" type="submit">ENVIAR INSCRIÇÃO</button>
+      <p id="registrationFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+
+<div class="reg-modal" id="regulationModal" aria-hidden="true">
+  <div class="reg-modal-backdrop" data-close-regulation></div>
+  <section class="reg-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+    <header class="reg-modal-header">
+      <strong id="regModalTitle">REGULAMENTO — FOOTBALL GIANTS 2027</strong>
+      <button type="button" class="reg-modal-close" aria-label="Fechar regulamento" data-close-regulation>×</button>
+    </header>
+    <div class="reg-modal-content">
+      <h2>REGULAMENTO – FOOTBALL GIANTS 2027</h2><h3>1. Período</h3><p>1.1 A Liga terá início na 1ª rodada do Brasileirão 2026 (27/01/2027) e se encerrará na 38ª rodada (01/12/2027).</p><h3>2. Pagamento</h3><p>2.1 O pagamento deverá ser realizado ao responsável pela organização da Liga, Carlos Queiróz.</p><p>2.2 O pagamento poderá ser efetuado por depósito, transferência bancária ou Pix na conta do organizador. Uma foto do comprovante deverá ser enviada ao organizador para confirmação, sendo posteriormente anexada à inscrição.</p><p>2.3 O período para pagamento das inscrições será de 10/12/2026 a 27/01/2027. Após esse período, não será permitida a inscrição de novos times.</p><p>2.4 Após a confirmação do pagamento, não haverá reembolso em caso de desistência do cartoleiro, seja antes ou durante a Liga.</p><p>2.5 O valor da taxa de participação é de R$ 100,00 (cem reais) por time.</p><p>2.6 Ao efetuar o pagamento, o cartoleiro declara estar ciente e de acordo com todos os termos deste regulamento.</p><h3>3. Inscrição / Como Participar</h3><p>3.1 Poderá participar da Liga Football Giants qualquer pessoa que efetuar o pagamento da taxa de inscrição no valor de R$ 100,00, dentro do período informado no item 2.3, o que dá direito à participação com 1 (um) time.</p><p>3.1.1 Será permitida a inscrição de até 2 (dois) times por pessoa, mediante o pagamento total de R$ 200,00.</p><p>3.1.2 As premiações aos vencedores serão depositadas diretamente na conta dos respectivos ganhadores.</p><p>3.2 O período de inscrição da Liga será de 10/12/2026 até 27/01/2027, um dia antes do início da 1ª rodada.</p><h3>4. Regras Gerais e Premiação</h3><p>4.1 Não será permitida a transferência do time inscrito para outro cartoleiro.</p><p>4.2 O não cumprimento de quaisquer regras previstas neste regulamento implicará na exclusão do participante da competição, sem direito a ressarcimento.</p><p>4.3 Ao solicitar a participação, o cartoleiro declara estar integralmente de acordo com todos os termos deste regulamento.</p><h3>5. Premiação (considerando 40 participantes)</h3><p>1º lugar: R$ 1.200,00</p><p>2º lugar: R$ 1.000,00</p><p>3º lugar: R$ 700,00</p><p>4º lugar: R$ 500,00</p><p>5º lugar: R$ 400,00</p><p>Bônus — Mito do Ano: R$ 200,00</p><p>A premiação Mito do Ano poderá ser conquistada por qualquer participante da Liga, inclusive pelos cinco primeiros colocados. Ou seja, um cartoleiro premiado na classificação geral também poderá acumular esta bonificação.</p><p class="reg-modal-note">Atenção: Essa premiação é apenas uma simulação baseada em 40 participantes, poderá sofrer alterações conforme a quantidade de inscritos.</p><h3>6. Critério de Desempate</h3><p>6.1 Em caso de empate na pontuação final entre duas ou mais equipes, o critério de desempate será o o número de vitória e Patrimônio(C$).</p><p class="reg-modal-date">Diadema, 10 de dezembro de 2026</p>
+    </div>
+    <footer class="reg-modal-footer">
+      <label class="terms-accept reg-modal-accept">
+        <input type="checkbox" id="regulationModalAccept">
+        <span>Li e aceito todos os termos do Regulamento da Football Giants 2027.</span>
+      </label>
+      <button type="button" class="btn" id="confirmRegulationAccept" disabled>ACEITAR REGULAMENTO</button>
+    </footer>
+  </section>
+</div>
+
+<main class="wrap">
+<section class="anchor" id="classificacao"><div class="section-head"><div><div class="eyebrow">Temporada 2026</div><h2>Classificação geral</h2><div class="sub">Os cinco primeiros colocados ganham destaque especial.</div></div><div class="muted" id="status">Carregando dados...</div></div>
+<div class="cards"><div class="card"><div class="label">Participantes</div><div class="value" id="participantes">—</div></div><div class="card"><div class="label">Rodadas disputadas</div><div class="value">38</div></div><div class="card"><div class="label">Temporada</div><div class="value">2026</div></div></div>
+<div class="panel"><div class="panel-title"><h3>TOP 5 — CLASSIFICAÇÃO GERAL</h3><span>DESTAQUES DA TEMPORADA</span></div><div class="top-five" id="topFive"></div></div>
+<div class="panel"><div class="panel-title"><div><h3>Ranking completo</h3><div class="muted">Pontuação acumulada por equipe</div></div><div class="controls"><button class="active" data-mode="geral">Geral</button><button data-mode="1º Turno">1º Turno</button><button data-mode="2º Turno">2º Turno</button></div></div><div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Time</th><th style="text-align:right">Pontos</th></tr></thead><tbody id="ranking"></tbody></table></div></div></section>
+
+<section class="anchor" id="brasileirao">
+  <div class="section-head">
+    <div><div class="eyebrow">Campeonato Brasileiro</div><h2>Brasileirão Série A</h2><div class="sub">Classificação histórica de 2026 e participantes confirmados de 2027.</div></div>
+  </div>
+  <div class="brasileirao-tabs">
+    <button type="button" class="active" data-br-year="2026">CLASSIFICAÇÃO 2026</button>
+    <button type="button" data-br-year="2027">CLASSIFICAÇÃO 2027</button>
+  </div>
+  <p class="brasileirao-note" id="brasileiraoNote">Classificação final da Série A 2026 — 38 rodadas.</p>
+  <div class="panel">
+    <div class="panel-title"><h3 id="brasileiraoTitle">CLASSIFICAÇÃO FINAL — 2026</h3><span id="brasileiraoStatus">ENCERRADO</span></div>
+    <div class="table-wrap"><table class="brasileirao-table">
+      <thead><tr><th>Pos.</th><th>Clube</th><th>PTS</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead>
+      <tbody id="brasileiraoBody"></tbody>
+    </table></div>
+  </div>
+</section>
+<section class="anchor" id="temporadas"><div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Temporadas</h2><div class="sub">Selecione uma temporada para consultar as informações.</div></div></div><div class="season-selector"><a class="season-option active" href="#historico2026">2026</a><a class="season-option" href="#temporada2027">2027</a></div><div class="panel" id="historico2026"><div class="panel-title"><h3>Temporada 2026</h3><span>38 RODADAS</span></div><div class="quick-links"><a class="quick" href="#classificacao"><b>Campeão geral</b><small id="champion">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 1º turno</b><small id="champion1">Consultar classificação</small></a><a class="quick" href="#classificacao"><b>Campeão simbólico — 2º turno</b><small id="champion2">Consultar classificação</small></a><a class="quick" href="#premiacao"><b>Mito do ano</b><small>Real paulouensi — Francisco Nunes</small></a></div></div></section>
+<section class="anchor" id="premiacao"><div class="section-head"><div><div class="eyebrow">Reconhecimento</div><h2>Premiação</h2><div class="sub">Premiação da classificação geral e destaque individual da temporada 2026.</div></div></div>
+<div class="panel"><div class="panel-title"><h3>TOP 5 — Premiação geral</h3><span>TEMPORADA 2026</span></div><div class="table-wrap"><table><thead><tr><th>Colocação</th><th>Time</th><th>Premiação</th></tr></thead><tbody id="premiacaoTop5"><tr><td colspan="3" class="empty">Carregando classificação...</td></tr></tbody></table></div>
+<div class="panel-title"><h3>Mito do Ano</h3><span>PREMIAÇÃO: R$ 200,00</span></div><div class="table-wrap"><table><thead><tr><th>Categoria</th><th>Time</th><th>Participante</th><th>Pontuação</th><th>Rodada</th><th>Prêmio</th></tr></thead><tbody><tr><td>Mito do Ano</td><td class="team">Real paulouensi</td><td>Francisco Nunes</td><td class="num">150,48</td><td>19ª</td><td class="num">R$ 200,00</td></tr></tbody></table></div></div></section>
+<section class="anchor" id="liga"><div class="section-head"><div><div class="eyebrow">Football Giants</div><h2>A liga</h2><div class="sub">Competição, estratégia e paixão pelo futebol.</div></div></div><div class="panel"><div class="quick-links"><a class="quick" href="#classificacao"><b>Classificação geral</b><small>Ranking dos participantes</small></a><a class="quick" href="#classificacao"><b>Disputa por turnos</b><small>Primeiro e segundo turno</small></a><a class="quick" href="#rodadas"><b>Resultados por rodada</b><small>Consulte cada rodada</small></a><a class="quick" href="#temporadas"><b>Histórico de campeões</b><small>Memória das temporadas</small></a></div></div></section>
+<section class="anchor" id="rodadas"><div class="section-head"><div><div class="eyebrow">Desempenho</div><h2>Resultados por rodada</h2><div class="sub">Pontuação de cada participante em cada rodada.</div></div><select id="roundSelect" aria-label="Selecionar rodada"></select></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Time</th><th style="text-align:right">Pontuação</th></tr></thead><tbody id="roundResults"></tbody></table></div></div></section>
+</main><footer><div class="wrap footer-inner"><span>© 2026–2027 FOOTBALL GIANTS • TODOS OS DIREITOS RESERVADOS</span><span>Competição, estratégia e paixão pelo futebol.</span></div></footer>
+<script>
+let dados;const fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderRanking(mode='geral'){let rows=mode==='geral'?dados.classificacaoGeral:(dados.classificacaoTurnos[mode]||[]);document.getElementById('ranking').innerHTML=rows.map((r,i)=>`<tr${i<5?' style="background:rgba(232,185,79,.055)"':''}><td class="pos">${r.posicao}º</td><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));let top=rows.slice(0,5);if(mode==='geral'){document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(r.time)}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}else{document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(r.time)}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}}
+function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00','R$ 500,00','R$ 400,00'];const top=(dados?.classificacaoGeral||[]).slice(0,5);document.getElementById('premiacaoTop5').innerHTML=top.map((r,i)=>`<tr><td>${i+1}º lugar</td><td class="team">${esc(r.time)}</td><td class="num">${premios[i]}</td></tr>`).join('');}
+function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
+fetch('./dados-2026.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dados=d;document.getElementById('status').textContent='Dados da temporada carregados';document.getElementById('participantes').textContent=d.participantes;let sel=document.getElementById('roundSelect');for(let i=1;i<=d.rodadas;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'ª rodada';sel.appendChild(o)}sel.value=d.rodadas;renderRanking();renderPremiacao();renderRound(d.rodadas);document.getElementById('champion').textContent=d.classificacaoGeral[0]?.time||'—';document.getElementById('champion1').textContent=d.classificacaoTurnos['1º Turno']?.[0]?.time||'—';document.getElementById('champion2').textContent=d.classificacaoTurnos['2º Turno']?.[0]?.time||'—';}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar os dados';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Confira se dados-2026.json está publicado junto com index.html.</td></tr>';});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));const mobileMenuButton=document.getElementById('menuBtn');
+const mobileNav=document.getElementById('nav');
+mobileMenuButton.addEventListener('click',()=>{
+  const opened=mobileNav.classList.toggle('open');
+  mobileMenuButton.setAttribute('aria-expanded',String(opened));
+});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  mobileMenuButton.setAttribute('aria-expanded','false');
+}));
+
+const openRegistration=document.getElementById('openRegistration');
+const registrationSection=document.getElementById('inscricao2027');
+const closeRegistration=document.getElementById('closeRegistration');
+if(openRegistration&&registrationSection){
+  openRegistration.addEventListener('click',()=>{
+    registrationSection.hidden=false;
+    registrationSection.scrollIntoView({behavior:'smooth',block:'center'});
+    const firstField=registrationSection.querySelector('input');
+    if(firstField) setTimeout(()=>firstField.focus(),350);
+  });
+}
+if(closeRegistration&&registrationSection){
+  closeRegistration.addEventListener('click',()=>{
+    registrationSection.hidden=true;
+    openRegistration?.focus();
+  });
+}
+
+const regulationModal=document.getElementById('regulationModal');
+const formAcceptance=document.querySelector('input[name="aceiteRegulamento"]');
+const modalAcceptance=document.getElementById('regulationModalAccept');
+const acceptRegulationButton=document.getElementById('confirmRegulationAccept');
+function openRegulation(){
+  regulationModal.classList.add('is-open');
+  regulationModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeRegulation(){
+  regulationModal.classList.remove('is-open');
+  regulationModal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('[data-open-regulation]').forEach(button=>button.addEventListener('click',openRegulation));
+document.querySelectorAll('[data-close-regulation]').forEach(button=>button.addEventListener('click',closeRegulation));
+modalAcceptance.addEventListener('change',()=>{acceptRegulationButton.disabled=!modalAcceptance.checked;});
+formAcceptance.addEventListener('change',()=>{if(!formAcceptance.checked)modalAcceptance.checked=false;});
+acceptRegulationButton.addEventListener('click',()=>{
+  if(!modalAcceptance.checked)return;
+  formAcceptance.checked=true;
+  formAcceptance.dispatchEvent(new Event('change',{bubbles:true}));
+  closeRegulation();
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&regulationModal.classList.contains('is-open'))closeRegulation();});
+
+const registrationForm=document.getElementById('registrationForm');
+if(registrationForm){
+  const registrationEndpoint='https://script.google.com/macros/s/AKfycbzPKwvojHzrg4SJ78CddC21gWn2hDjLWFcN6-gUZ90gtJHKktmKlY2HOl_W2TwF3d4LFA/exec';
+  registrationForm.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    const feedback=document.getElementById('registrationFeedback');
+    const submitButton=registrationForm.querySelector('button[type="submit"]');
+    const formData=new FormData(registrationForm);
+    const payload={
+      nome:String(formData.get('nome')||'').trim(),
+      time:String(formData.get('time')||'').trim(),
+      usuario:String(formData.get('usuario')||'').trim(),
+      whatsapp:String(formData.get('whatsapp')||'').trim(),
+      aceiteRegulamento:formData.get('aceiteRegulamento')==='sim',
+      versaoRegulamento:'Football Giants 2027'
+    };
+    if(!payload.nome||!payload.time||!payload.usuario||!payload.whatsapp){
+      feedback.textContent='Preencha todos os campos obrigatórios.';
+      return;
+    }
+    submitButton.disabled=true;
+    submitButton.textContent='ENVIANDO...';
+    feedback.textContent='Enviando sua inscrição...';
+    try{
+      await fetch(registrationEndpoint,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)
+      });
+      feedback.textContent='INSCRIÇÃO ENVIADA COM SUCESSO!';
+      registrationForm.reset();
+    }catch(error){
+      feedback.textContent='Não foi possível enviar a inscrição. Verifique sua conexão e tente novamente.';
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent='ENVIAR INSCRIÇÃO';
+    }
+  });
+}
+
+const brasileirao2026 = [
+["Flamengo",82,38,24,10,4,76,33,43],["Palmeiras",75,38,21,12,5,65,30,35],
+["Cruzeiro",72,38,22,6,10,63,52,11],["Fluminense",63,38,18,9,11,58,45,13],
+["Bahia",60,38,16,12,10,54,48,6],["Athletico-PR",58,38,16,10,12,57,51,6],
+["Santos",56,38,15,11,12,58,53,5],["Red Bull Bragantino",53,38,15,8,15,48,43,5],
+["Vasco",53,38,15,8,15,52,52,0],["Atlético-MG",52,38,14,10,14,46,45,1],
+["São Paulo",49,38,13,10,15,44,43,1],["Corinthians",47,38,12,11,15,47,44,3],
+["Coritiba",47,38,12,11,15,44,55,-11],["Vitória",44,38,12,8,18,44,60,-16],
+["Mirassol",44,38,11,11,16,42,50,-8],["Grêmio",44,38,11,11,16,42,50,-8],
+["Botafogo",43,38,11,10,17,48,64,-16],["Internacional",41,38,10,11,17,44,52,-8],
+["Remo",32,38,7,11,20,42,67,-25],["Chapecoense",25,38,5,10,23,37,74,-37]
+];
+const brasileirao2027 = ["Athletico-PR","Atlético-MG","Bahia","Corinthians","Coritiba","Cruzeiro","Flamengo","Fluminense","Fortaleza","Grêmio","Juventude","Mirassol","Novorizontino","Palmeiras","Red Bull Bragantino","Santos","São Paulo","Vasco","Vila Nova","Vitória"];
+function renderBrasileirao(year){
+  const body=document.getElementById('brasileiraoBody');
+  const note=document.getElementById('brasileiraoNote');
+  const title=document.getElementById('brasileiraoTitle');
+  const status=document.getElementById('brasileiraoStatus');
+  document.querySelectorAll('[data-br-year]').forEach(b=>b.classList.toggle('active',b.dataset.brYear===year));
+  if(year==='2026'){
+    note.textContent='Classificação final da Série A 2026 — 38 rodadas.';
+    title.textContent='CLASSIFICAÇÃO FINAL — 2026'; status.textContent='ENCERRADO';
+    body.innerHTML=brasileirao2026.map((r,i)=>`<tr class="${i<4?'zone-lib':i<6?'zone-sula':i>=16?'zone-relegation':''}"><td>${i+1}º</td><td class="club">${r[0]}</td>${r.slice(1).map(v=>`<td>${String(v).replace(/^\+/, '')}</td>`).join('')}</tr>`).join('');
+  }else{
+    note.textContent='Os 20 clubes confirmados estão cadastrados. A classificação começará zerada e será atualizada conforme os jogos de 2027.';
+    title.textContent='PARTICIPANTES — 2027'; status.textContent='AGUARDANDO INÍCIO';
+    body.innerHTML=brasileirao2027.map((name,i)=>`<tr><td>${i+1}º</td><td class="club">${name}</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>`).join('');
+  }
+}
+document.querySelectorAll('[data-br-year]').forEach(b=>b.addEventListener('click',()=>renderBrasileirao(b.dataset.brYear)));
+renderBrasileirao('2026');
+</script></body></html>
