@@ -91,48 +91,89 @@
   #brasileirao .brasileirao-table th:nth-child(3),#brasileirao .brasileirao-table td:nth-child(3),#brasileirao .brasileirao-table th:nth-child(4),#brasileirao .brasileirao-table td:nth-child(4),#brasileirao .brasileirao-table th:nth-child(10),#brasileirao .brasileirao-table td:nth-child(10){width:12%;text-align:center}
 }
 
-/* Tabelas de premiação em formato compacto no celular */
-@media(max-width:600px){
-  #premiacao .table-wrap{width:100%;overflow:visible}
-  #premiacao .table-wrap table{display:block;width:100%;min-width:0!important;table-layout:fixed}
-  #premiacao .table-wrap thead{display:none}
-  #premiacao .table-wrap tbody{display:block;width:100%}
-  #premiacao .table-wrap tr{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    gap:0 14px;
-    padding:10px 14px;
-    border-bottom:1px solid var(--line)
-  }
-  #premiacao .table-wrap td{
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    gap:8px;
-    min-width:0;
-    padding:7px 0!important;
-    border:0;
-    white-space:normal!important;
-    overflow-wrap:anywhere;
-    text-align:right!important;
-    font-size:12px!important;
-  }
-  #premiacao .table-wrap td:before{
-    color:var(--muted);
-    font-size:9px;
-    font-weight:800;
-    letter-spacing:.5px;
-    text-transform:uppercase;
-    text-align:left;
-    flex:0 0 auto;
-  }
-  #premiacao .table-wrap td:nth-child(1):before{content:"Colocação / Categoria"}
-  #premiacao .table-wrap td:nth-child(2):before{content:"Time"}
-  #premiacao .table-wrap td:nth-child(3):before{content:"Premiação / Participante"}
-  #premiacao .table-wrap td:nth-child(4):before{content:"Pontuação"}
-  #premiacao .table-wrap td:nth-child(5):before{content:"Rodada"}
-  #premiacao .table-wrap td:nth-child(6):before{content:"Prêmio"}
+/* RESPONSIVIDADE: mantém as tabelas no formato original em desktop, tablet e celular */
+.table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
 }
+.table-wrap table{
+  width:100%;
+  border-collapse:collapse;
+}
+.table-wrap th,
+.table-wrap td{
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+
+/* Tablets */
+@media (min-width:601px) and (max-width:1024px){
+  .wrap{width:94%}
+  th,td{padding:10px 9px;font-size:12px}
+  .brasileirao-table{min-width:680px}
+  #premiacao .table-wrap table{min-width:560px}
+}
+
+/* Celulares */
+@media (max-width:600px){
+  .wrap{width:94%}
+  main{padding:24px 0 48px}
+  .panel{border-radius:10px}
+  .panel-title{padding:14px 12px}
+  .panel-title h3{font-size:14px}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  .table-wrap table{width:100%;min-width:0}
+  .table-wrap th,
+  .table-wrap td{
+    padding:9px 7px;
+    font-size:11px;
+    line-height:1.35;
+  }
+  .table-wrap th{font-size:9px;letter-spacing:.45px}
+  /* Classificação Football Giants: todas as três colunas cabem na tela */
+  #classificacao .table-wrap{overflow-x:hidden}
+  #classificacao .table-wrap table{table-layout:fixed}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:14%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:58%;white-space:normal;overflow-wrap:anywhere}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:28%;text-align:right;white-space:nowrap}
+  /* Premiação: mantém as colunas e permite deslizar se necessário */
+  #premiacao .table-wrap table{min-width:520px}
+  #premiacao .table-wrap th,
+  #premiacao .table-wrap td{font-size:10px;padding:9px 7px}
+  /* Brasileirão: preserva todas as 10 colunas; deslize horizontal no celular */
+  #brasileirao .table-wrap table{min-width:680px}
+  #brasileirao .brasileirao-table th,
+  #brasileirao .brasileirao-table td{white-space:nowrap;padding:9px 8px;font-size:10px}
+  /* Resultados por rodada: duas colunas ajustadas à largura */
+  #rodadas .table-wrap{overflow-x:hidden}
+  #rodadas .table-wrap table{table-layout:fixed}
+  #rodadas .table-wrap th:first-child,
+  #rodadas .table-wrap td:first-child{width:68%;white-space:normal;overflow-wrap:anywhere}
+  #rodadas .table-wrap th:last-child,
+  #rodadas .table-wrap td:last-child{width:32%;text-align:right;white-space:nowrap}
+  .top-five{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}
+  .podium{padding:12px 8px}
+  .podium .name{font-size:11px}
+}
+
+/* Telas muito estreitas */
+@media (max-width:380px){
+  .table-wrap th,.table-wrap td{padding:8px 5px;font-size:10px}
+  #classificacao .table-wrap th,
+  #classificacao .table-wrap td{font-size:10px}
+  #classificacao .table-wrap th:first-child,
+  #classificacao .table-wrap td.pos{width:13%}
+  #classificacao .table-wrap th:nth-child(2),
+  #classificacao .table-wrap td.team{width:57%}
+  #classificacao .table-wrap th:nth-child(3),
+  #classificacao .table-wrap td.num{width:30%}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
@@ -217,9 +258,9 @@
 </main><footer><div class="wrap footer-inner"><span>© 2026–2027 FOOTBALL GIANTS • TODOS OS DIREITOS RESERVADOS</span><span>Competição, estratégia e paixão pelo futebol.</span></div></footer>
 <script>
 let dados;const fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderRanking(mode='geral'){let rows=mode==='geral'?dados.classificacaoGeral:(dados.classificacaoTurnos[mode]||[]);document.getElementById('ranking').innerHTML=rows.map((r,i)=>`<tr${i<5?' style="background:rgba(232,185,79,.055)"':''}><td class="pos">${r.posicao}º</td><td class="team">${esc(String(r.time).replace(/\\s*★?\\s*TOP\\s*5/gi,''))}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));let top=rows.slice(0,5);if(mode==='geral'){document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(String(r.time).replace(/\\s*★?\\s*TOP\\s*5/gi,''))}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}else{document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(String(r.time).replace(/\\s*★?\\s*TOP\\s*5/gi,''))}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}}
-function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00','R$ 500,00','R$ 400,00'];const top=(dados?.classificacaoGeral||[]).slice(0,5);document.getElementById('premiacaoTop5').innerHTML=top.map((r,i)=>`<tr><td>${i+1}º lugar</td><td class="team">${esc(String(r.time).replace(/\\s*★?\\s*TOP\\s*5/gi,''))}</td><td class="num">${premios[i]}</td></tr>`).join('');}
-function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(String(r.time).replace(/\\s*★?\\s*TOP\\s*5/gi,''))}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
+function renderRanking(mode='geral'){let rows=mode==='geral'?dados.classificacaoGeral:(dados.classificacaoTurnos[mode]||[]);document.getElementById('ranking').innerHTML=rows.map((r,i)=>`<tr${i<5?' style="background:rgba(232,185,79,.055)"':''}><td class="pos">${r.posicao}º</td><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));let top=rows.slice(0,5);if(mode==='geral'){document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(r.time)}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}else{document.getElementById('topFive').innerHTML=top.map((r,i)=>`<div class="podium ${i===0?'first':''}"><div class="medal">${['🥇','🥈','🥉','🏅','🏅'][i]}</div><div class="rank">${r.posicao}º LUGAR</div><div class="name">${esc(r.time)}</div><div class="points">${fmt(r.pontos)}</div><div class="muted">pontos</div></div>`).join('');}}
+function renderPremiacao(){const premios=['R$ 1.000,00','R$ 800,00','R$ 600,00','R$ 500,00','R$ 400,00'];const top=(dados?.classificacaoGeral||[]).slice(0,5);document.getElementById('premiacaoTop5').innerHTML=top.map((r,i)=>`<tr><td>${i+1}º lugar</td><td class="team">${esc(r.time)}</td><td class="num">${premios[i]}</td></tr>`).join('');}
+function renderRound(n){let rows=dados.resultados.filter(x=>Number(x.rodada)===Number(n)).sort((a,b)=>b.pontos-a.pontos);document.getElementById('roundResults').innerHTML=rows.map(r=>`<tr><td class="team">${esc(r.time)}</td><td class="num">${fmt(r.pontos)}</td></tr>`).join('');}
 fetch('./dados-2026.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{dados=d;document.getElementById('status').textContent='Dados da temporada carregados';document.getElementById('participantes').textContent=d.participantes;let sel=document.getElementById('roundSelect');for(let i=1;i<=d.rodadas;i++){let o=document.createElement('option');o.value=i;o.textContent=i+'ª rodada';sel.appendChild(o)}sel.value=d.rodadas;renderRanking();renderPremiacao();renderRound(d.rodadas);document.getElementById('champion').textContent=d.classificacaoGeral[0]?.time||'—';document.getElementById('champion1').textContent=d.classificacaoTurnos['1º Turno']?.[0]?.time||'—';document.getElementById('champion2').textContent=d.classificacaoTurnos['2º Turno']?.[0]?.time||'—';}).catch(()=>{document.getElementById('status').textContent='Não foi possível carregar os dados';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Confira se dados-2026.json está publicado junto com index.html.</td></tr>';});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>renderRanking(b.dataset.mode)));document.getElementById('roundSelect').addEventListener('change',e=>renderRound(e.target.value));const mobileMenuButton=document.getElementById('menuBtn');
 const mobileNav=document.getElementById('nav');
