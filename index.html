@@ -267,7 +267,7 @@ function renderBrasileirao(year){
   if(year==='2026'){
     note.textContent='Classificação final da Série A 2026 — 38 rodadas.';
     title.textContent='CLASSIFICAÇÃO FINAL — 2026'; status.textContent='ENCERRADO';
-    body.innerHTML=brasileirao2026.map((r,i)=>`<tr class="${i<4?'zone-lib':i<6?'zone-sula':i>=16?'zone-relegation':''}"><td>${i+1}º</td><td class="club">${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+    body.innerHTML=brasileirao2026.map((r,i)=>`<tr class="${i<4?'zone-lib':i<6?'zone-sula':i>=16?'zone-relegation':''}"><td>${i+1}º</td><td class="club">${r[0]}</td>${r.slice(1).map(v=>`<td>${String(v).replace(/^\+/, '')}</td>`).join('')}</tr>`).join('');
   }else{
     note.textContent='Os 20 clubes confirmados estão cadastrados. A classificação começará zerada e será atualizada conforme os jogos de 2027.';
     title.textContent='PARTICIPANTES — 2027'; status.textContent='AGUARDANDO INÍCIO';
