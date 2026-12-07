@@ -90,6 +90,49 @@
   #brasileirao .brasileirao-table th:nth-child(2),#brasileirao .brasileirao-table td:nth-child(2){width:49%}
   #brasileirao .brasileirao-table th:nth-child(3),#brasileirao .brasileirao-table td:nth-child(3),#brasileirao .brasileirao-table th:nth-child(4),#brasileirao .brasileirao-table td:nth-child(4),#brasileirao .brasileirao-table th:nth-child(10),#brasileirao .brasileirao-table td:nth-child(10){width:12%;text-align:center}
 }
+
+/* Tabelas de premiação em formato compacto no celular */
+@media(max-width:600px){
+  #premiacao .table-wrap{width:100%;overflow:visible}
+  #premiacao .table-wrap table{display:block;width:100%;min-width:0!important;table-layout:fixed}
+  #premiacao .table-wrap thead{display:none}
+  #premiacao .table-wrap tbody{display:block;width:100%}
+  #premiacao .table-wrap tr{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:0 14px;
+    padding:10px 14px;
+    border-bottom:1px solid var(--line)
+  }
+  #premiacao .table-wrap td{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+    min-width:0;
+    padding:7px 0!important;
+    border:0;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+    text-align:right!important;
+    font-size:12px!important;
+  }
+  #premiacao .table-wrap td:before{
+    color:var(--muted);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    text-align:left;
+    flex:0 0 auto;
+  }
+  #premiacao .table-wrap td:nth-child(1):before{content:"Colocação / Categoria"}
+  #premiacao .table-wrap td:nth-child(2):before{content:"Time"}
+  #premiacao .table-wrap td:nth-child(3):before{content:"Premiação / Participante"}
+  #premiacao .table-wrap td:nth-child(4):before{content:"Pontuação"}
+  #premiacao .table-wrap td:nth-child(5):before{content:"Rodada"}
+  #premiacao .table-wrap td:nth-child(6):before{content:"Prêmio"}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#inicio"><div class="crest">G</div><div>FOOTBALL GIANTS<small>PORTAL OFICIAL</small></div></a><button class="menu" id="menuBtn" aria-label="Abrir menu">☰ MENU</button><nav id="nav"><a href="#inicio">INÍCIO</a><a href="#classificacao">CLASSIFICAÇÃO</a><a href="#temporadas">TEMPORADAS</a><a href="#premiacao">PREMIAÇÃO</a><a href="#brasileirao">BRASILEIRÃO</a><a href="#liga">A LIGA</a></nav></div></header>
 <section class="hero anchor" id="inicio"><div class="wrap hero-content"><div class="eyebrow">Competição • Estratégia • Paixão</div><h1>ONDE OS<br><span>GIGANTES</span><br>SE ENCONTRAM.</h1><p class="lead">Portal oficial da Football Giants. Acompanhe a classificação geral, os destaques dos turnos, os resultados das rodadas e a história da liga.</p><div class="actions"><a class="btn" href="#classificacao">VER CLASSIFICAÇÃO</a><a class="btn secondary" href="#temporadas">CONHECER A LIGA</a></div></div></section>
