@@ -24,9 +24,9 @@
 .registration-action button{font:inherit}
 .registration-form-section{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin:0 0 42px!important;padding:0!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;scroll-margin-top:95px}
 .registration-form-section[hidden]{display:none!important}
-.registration-form-panel{display:block!important;box-sizing:border-box!important;width:min(900px,calc(100vw - 48px))!important;max-width:900px!important;margin-left:0!important;margin-right:0!important;position:relative!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;float:none!important;overflow:hidden}
+.registration-form-panel{display:block!important;box-sizing:border-box!important;width:min(100%,1050px)!important;max-width:1050px!important;margin:0 auto 42px!important;position:relative!important;left:auto!important;right:auto!important;transform:none!important;float:none!important;overflow:hidden}
 .registration-form-panel .panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.registration-form{padding:24px}
+.registration-form{padding:20px}
 .form-intro{color:#b8c0c9;line-height:1.7;margin:0 0 22px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .form-grid label{display:flex;flex-direction:column;gap:8px;color:#dce1e7;font-size:12px;font-weight:800}
@@ -35,7 +35,7 @@
 .form-notice{color:var(--muted);font-size:12px;line-height:1.6;margin:20px 0}
 .form-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:6px;padding:7px 10px;cursor:pointer}
 .form-feedback{font-size:14px;color:#69c58a;font-weight:800;line-height:1.5}
-@media(max-width:650px){.form-grid{grid-template-columns:1fr}.registration-form{padding:18px}}
+@media(max-width:650px){.registration-form-panel{width:calc(100% - 24px)!important;max-width:600px!important;margin:0 auto 28px!important}.form-grid{grid-template-columns:1fr}.registration-form{padding:16px}}
 
 .brasileirao-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .brasileirao-tabs button{min-width:100px;font-weight:800}
@@ -282,7 +282,7 @@
           <input name="whatsapp" type="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
         </label>
       </div>
-      <p class="form-notice">Em caso de dúvidas, consulte o regulamento oficial da liga: <button class="regulation-link regulation-open" type="button" data-open-regulation>LER REGULAMENTO 2027</button></p>
+      
       <label class="terms-accept">
         <input type="checkbox" name="aceiteRegulamento" value="sim" required>
         <span>Li e aceito todos os termos do <button class="regulation-link regulation-open" type="button" data-open-regulation>Regulamento da Football Giants 2027</button>.</span>
